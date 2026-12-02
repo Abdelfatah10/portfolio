@@ -307,11 +307,11 @@ export default function Home() {
                           <i className="bi bi-eye-fill" />
                           <span>View project</span>
                         </button>
-                        <img src={`/assets/images/projects/${project.banner}`} className="card-img-top banner" alt={project.title} />
+                        <img src={`/assets/images/projects/${project.banner}`} className="card-img-top banner" alt={project.title} loading="lazy" decoding="async" />
                       </div>
                       <div className="card-body">
                         <div className="d-flex align-items-center">
-                          {project.icon && <div className="col-2"><img src={`/assets/images/projects/${project.icon}`} className="img-fluid icon" alt={`${project.title} Logo`} /></div>}
+                          {project.icon && <div className="col-2"><img src={`/assets/images/projects/${project.icon}`} className="img-fluid icon" alt={`${project.title} Logo`} loading="lazy" decoding="async" /></div>}
                           <div className={project.icon ? "col-7 p-0" : "col-9 p-0"}>
                             <button
                               type="button"
@@ -360,6 +360,8 @@ export default function Home() {
                   <img
                     src={`/assets/images/projects/${selectedProject.images[activeImage]}`}
                     alt={`${selectedProject.title} preview ${activeImage + 1}`}
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 {selectedProject.images.length > 1 && (
@@ -372,7 +374,7 @@ export default function Home() {
                         aria-label={`Show preview ${index + 1}`}
                         onClick={() => setActiveImage(index)}
                       >
-                        <img src={`/assets/images/projects/${image}`} alt="" />
+                        <img src={`/assets/images/projects/${image}`} alt="" loading="lazy" decoding="async" />
                       </button>
                     ))}
                   </div>
